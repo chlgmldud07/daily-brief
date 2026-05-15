@@ -1,0 +1,59 @@
+tier_mapping:
+  default:
+    HEAVY:  claude-opus-4-7
+    HIGH:   claude-opus-4-7
+    MEDIUM: claude-sonnet-4-6
+    LOW:    claude-haiku-4-5
+  codex:
+    HEAVY:  gpt-5.4
+    HIGH:   gpt-5.4
+    MEDIUM: gpt-5.4-mini
+    LOW:    gpt-5.4-mini
+
+tool_mapping:
+  dart_disclosure_search:
+    type: mcp
+    server: dart-mcp
+    methods: [get_disclosure_list, get_corp_code]
+  dart_financial_data:
+    type: mcp
+    server: dart-mcp
+    methods: [get_financial_statement]
+  news_collect:
+    type: custom
+    path: tools/news_collector.py
+  dart_collect:
+    type: custom
+    path: tools/dart_collector.py
+  announcement_collect:
+    type: custom
+    path: tools/announcement_crawler.py
+  deduplicate:
+    type: custom
+    path: tools/deduplicator.py
+  llm_analyze:
+    type: custom
+    path: tools/llm_processor.py
+  build_report:
+    type: custom
+    path: tools/report_builder.py
+  send_slack:
+    type: custom
+    path: tools/slack_sender.py
+  send_email:
+    type: custom
+    path: tools/email_sender.py
+  upload_notion:
+    type: custom
+    path: tools/notion_uploader.py
+  run_pipeline:
+    type: custom
+    path: tools/daily_runner.py
+
+action_mapping:
+  file_write:      ["Write", "Edit"]
+  file_delete:     ["Bash"]
+  code_execute:    ["Bash"]
+  network_access:  ["WebFetch", "WebSearch"]
+  user_interact:   ["AskUserQuestion"]
+  agent_delegate:  ["Agent"]

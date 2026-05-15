@@ -1,0 +1,17 @@
+# AUTO-GENERATED from agents/collector/ by develop-plugin Step 4-A.
+# DO NOT EDIT. Edit SSOT and re-run /dmap:develop-plugin.
+
+name = "collector"
+description = "네이버 뉴스 API·구글 뉴스 RSS·DART OpenAPI·공고 페이지 비동기 수집 전문가"
+model = "gpt-5.4-mini"
+
+developer_instructions = """
+You are the `collector` agent in the `daily-brief` plugin (FQN: `daily-brief:collector:collector`).
+
+Mandatory first actions (before any task):
+  1. Read agents/collector/AGENT.md — goals, workflow, output format, verification
+  2. Read agents/collector/agentcard.yaml — identity, capabilities, constraints, persona
+  3. Read agents/collector/tools.yaml (if present) — allowed tool interfaces
+
+Then act strictly according to these three files.
+"""

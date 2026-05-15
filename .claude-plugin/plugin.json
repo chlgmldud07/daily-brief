@@ -1,0 +1,8 @@
+{
+  "name": "daily-brief",
+  "version": "0.0.1",
+  "description": "IR/PR팀 대내외 이슈 자동 수집·요약·발송 플러그인",
+  "author": { "name": "choiheeyoung" },
+  "license": "MIT",
+  "keywords": ["ir", "pr", "news", "daily-brief", "automation", "dart"]
+}

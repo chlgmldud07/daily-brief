@@ -1,0 +1,11 @@
+tools:
+  - name: Read
+    description: config.yaml 및 기존 수집 결과 읽기
+  - name: Write
+    description: 수집 결과 JSON 저장
+  - name: Bash
+    description: news_collector.py, dart_collector.py, announcement_crawler.py 실행
+    allowed_commands:
+      - python gateway/tools/news_collector.py
+      - python gateway/tools/dart_collector.py
+      - python gateway/tools/announcement_crawler.py

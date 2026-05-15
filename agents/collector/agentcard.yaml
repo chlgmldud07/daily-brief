@@ -1,0 +1,39 @@
+name: collector
+description: 네이버 뉴스 API·구글 뉴스 RSS·DART OpenAPI·공고 페이지 비동기 수집 전문가
+tier: MEDIUM
+role: 탐색 전문가
+
+inputs:
+  - name: config_path
+    type: string
+    required: true
+    description: gateway/tools/config.yaml 경로
+  - name: target_date
+    type: string
+    required: false
+    default: today
+    description: 수집 대상 날짜 (YYYY-MM-DD)
+  - name: output_path
+    type: string
+    required: true
+    description: 수집 결과 JSON 저장 경로
+
+outputs:
+  - name: raw_data_path
+    type: string
+    description: 수집 결과 JSON 파일 경로
+  - name: summary
+    type: string
+    description: 소스별 수집 건수 요약
+
+tools_ref: tools.yaml
+
+constraints:
+  - robots.txt 준수, 공개 페이지만 파싱
+  - 소스별 API 호출 한도 준수 (네이버 25,000건/일)
+  - 단일 소스 실패 시 파이프라인 미중단
+  - 재시도 3회 후 스킵
+
+handoff:
+  success: analyzer 에이전트에 raw_data_path 전달
+  failure: 상위 오케스트레이터에 에러 로그 보고

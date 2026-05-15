@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"python3 /Users/choiheeyoung/plugins/dmap/resources/tools/customs/git/create_repo.py \\\\\\n  --name \\\"daily-brief\\\" \\\\\\n  --desc \\\"IR/PR팀 대내외 이슈 자동 수집·요약·발송 플러그인\\\" \\\\\\n  --private false \\\\\\n ...",
+  "error": "Exit code 2\nusage: create_repo.py [-h] --name NAME [--desc DESC] [--private]\n                      [--token TOKEN] [--org ORG] [--dir DIR] [--no-push]\ncreate_repo.py: error: unrecognized arguments: false",
+  "timestamp": "2026-05-15T06:03:36.583Z",
+  "retry_count": 2
+}

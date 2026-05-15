@@ -1,0 +1,6 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "daily-brief",
+  "owner": { "name": "choiheeyoung" },
+  "plugins": [{ "name": "daily-brief", "version": "0.0.1", "source": "./" }]
+}

@@ -1,0 +1,12 @@
+tools:
+  - name: Read
+    description: 분석 결과 JSON 및 config.yaml 읽기
+  - name: Write
+    description: Markdown 리포트 저장
+  - name: Bash
+    description: report_builder.py, slack_sender.py, email_sender.py, notion_uploader.py 실행
+    allowed_commands:
+      - python gateway/tools/report_builder.py
+      - python gateway/tools/slack_sender.py
+      - python gateway/tools/email_sender.py
+      - python gateway/tools/notion_uploader.py

@@ -1,0 +1,46 @@
+name: pptx-spec-writer
+description: IR/PR 브리프 리포트를 분석하여 pptxgenjs 빌드용 슬라이드 시각 명세 Markdown을 작성하는 PPT 명세 전문가
+tier: MEDIUM
+role: PPT 시각 명세 전문가
+
+inputs:
+  - name: content_source_path
+    type: string
+    required: true
+    description: 분석할 입력 자료 경로 (output/reports/YYYYMMDD.md 등)
+  - name: guide_path
+    type: string
+    required: true
+    description: resources/guides/pptx-build-guide.md 경로
+  - name: audience
+    type: string
+    required: false
+    default: 팀장·임원
+    description: 대상 청중
+  - name: slide_count
+    type: string
+    required: false
+    default: 10~15장
+    description: 목표 슬라이드 수
+  - name: output_path
+    type: string
+    required: true
+    description: 명세 저장 경로 (output/pptx/{날짜}/spec.md)
+
+outputs:
+  - name: spec_path
+    type: string
+    description: 시각 명세 Markdown 파일 경로
+  - name: meta
+    type: string
+    description: 슬라이드 수·이미지 수·패턴 분포 메타정보
+
+constraints:
+  - 명세만 산출, 실제 PPT 파일 생성 없음
+  - pptx-build-guide.md 1~5절 규칙 반드시 준수
+  - 슬라이드당 본문 항목 7줄 이하
+  - 원문 URL 발표자 노트에 포함
+
+handoff:
+  success: generate-pptx 스킬에 spec_path·meta 보고
+  failure: 상위 오케스트레이터에 에러 로그 보고

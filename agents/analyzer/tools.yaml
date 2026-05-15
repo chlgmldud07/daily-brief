@@ -1,0 +1,10 @@
+tools:
+  - name: Read
+    description: 원시 데이터 JSON 및 config.yaml 읽기
+  - name: Write
+    description: 분석 결과 JSON 저장
+  - name: Bash
+    description: deduplicator.py, llm_processor.py 실행
+    allowed_commands:
+      - python gateway/tools/deduplicator.py
+      - python gateway/tools/llm_processor.py

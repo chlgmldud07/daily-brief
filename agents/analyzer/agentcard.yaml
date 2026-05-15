@@ -1,0 +1,38 @@
+name: analyzer
+description: URL 정규화·TF-IDF 중복 제거 후 Claude Sonnet 4.6으로 요약·스코어링·4분류하는 LLM 분석 전문가
+tier: HIGH
+role: 분석 전문가
+
+inputs:
+  - name: raw_data_path
+    type: string
+    required: true
+    description: collector 출력 JSON 경로
+  - name: config_path
+    type: string
+    required: true
+    description: gateway/tools/config.yaml 경로
+  - name: output_path
+    type: string
+    required: true
+    description: 분석 결과 JSON 저장 경로
+
+outputs:
+  - name: analyzed_data_path
+    type: string
+    description: 분석 결과 JSON 파일 경로
+  - name: stats
+    type: string
+    description: 중복 제거·분류 통계 요약
+
+tools_ref: tools.yaml
+
+constraints:
+  - LLM 호출 실패 시 3회 재시도 후 스킵
+  - 월 LLM 비용 목표 15,000원 이하 준수
+  - 원문 링크 항상 분석 결과에 포함
+  - 모델: claude-sonnet-4-6
+
+handoff:
+  success: reporter 에이전트에 analyzed_data_path 전달
+  failure: 상위 오케스트레이터에 에러 로그 보고

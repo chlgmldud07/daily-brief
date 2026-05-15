@@ -1,0 +1,42 @@
+name: reporter
+description: 분석 결과를 Markdown 리포트로 빌드하고 Slack·이메일·Notion·CSV로 멀티채널 발송하는 리포트·발송 전문가
+tier: LOW
+role: 리포트·발송 전문가
+
+inputs:
+  - name: analyzed_data_path
+    type: string
+    required: true
+    description: analyzer 출력 JSON 경로
+  - name: config_path
+    type: string
+    required: true
+    description: gateway/tools/config.yaml 경로
+  - name: report_date
+    type: string
+    required: true
+    description: 리포트 날짜 (YYYY-MM-DD)
+  - name: mode
+    type: string
+    required: false
+    default: daily
+    description: "daily | weekly"
+
+outputs:
+  - name: report_path
+    type: string
+    description: 생성된 Markdown 리포트 파일 경로
+  - name: dispatch_result
+    type: string
+    description: 채널별 발송 결과 요약
+
+tools_ref: tools.yaml
+
+constraints:
+  - 발송 실패 채널 스킵, 나머지 채널 계속 진행
+  - CSV 로그는 항상 기록 (발송 실패와 무관)
+  - HTML 이메일 형식으로 발송
+
+handoff:
+  success: 상위 오케스트레이터에 report_path·dispatch_result 보고
+  failure: 상위 오케스트레이터에 에러 로그 보고

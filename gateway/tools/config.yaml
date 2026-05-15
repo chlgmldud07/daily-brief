@@ -1,0 +1,43 @@
+keywords:
+  - AI
+  - 인공지능
+  - 스타트업
+  - 투자
+  - IPO
+  - 공모
+  - 유상증자
+
+company:
+  self: "자사명"  # 실제 회사명으로 교체
+  competitors:
+    - "경쟁사A"
+    - "경쟁사B"
+    - "경쟁사C"
+
+sources:
+  naver_news: true
+  google_news: true
+  dart: true
+  announcements: true
+
+dart:
+  corp_codes: []  # DART 기업코드 목록 (get_corp_code로 조회 후 기입)
+
+announcements:
+  k_startup:
+    url: "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do"
+    enabled: true
+  mss:
+    url: "https://www.mss.go.kr/site/smba/02/10203010000002016110307.jsp"
+    enabled: true
+
+dedup:
+  similarity_threshold: 0.85
+
+report:
+  output_dir: "output/reports"
+  log_dir: "output/logs"
+  pptx_dir: "output/pptx"
+
+slack:
+  channel: "#ir-daily"

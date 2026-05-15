@@ -1,0 +1,94 @@
+name: daily-brief
+
+on:
+  schedule:
+    # 매일 08:00 KST = UTC 23:00 (전날)
+    - cron: "0 23 * * *"
+    # 금요일 17:00 KST = UTC 08:00 (위클리)
+    - cron: "0 8 * * 5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "실행 모드"
+        required: false
+        default: "daily"
+        type: choice
+        options:
+          - daily
+          - weekly
+      date:
+        description: "대상 날짜 (YYYY-MM-DD, 기본: 오늘)"
+        required: false
+        default: ""
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install \
+            requests>=2.31.0 \
+            feedparser>=6.0.0 \
+            pyyaml>=6.0 \
+            anthropic>=0.50.0 \
+            python-dotenv>=1.0.0 \
+            notion-client>=2.2.0 \
+            scikit-learn>=1.3.0
+
+      - name: Determine run mode
+        id: mode
+        run: |
+          # workflow_dispatch 수동 실행
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ github.event.inputs.mode || 'daily' }}" >> $GITHUB_OUTPUT
+            echo "date=${{ github.event.inputs.date || '' }}" >> $GITHUB_OUTPUT
+          # 금요일 17:00 KST cron
+          elif [ "${{ github.event.schedule }}" = "0 8 * * 5" ]; then
+            echo "mode=weekly" >> $GITHUB_OUTPUT
+            echo "date=" >> $GITHUB_OUTPUT
+          else
+            echo "mode=daily" >> $GITHUB_OUTPUT
+            echo "date=" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run daily-brief pipeline
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          ARGS="--mode ${{ steps.mode.outputs.mode }}"
+          if [ -n "${{ steps.mode.outputs.date }}" ]; then
+            ARGS="$ARGS --date ${{ steps.mode.outputs.date }}"
+          fi
+          python gateway/tools/daily_runner.py $ARGS
+
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-brief-output-${{ github.run_id }}
+          path: output/
+          retention-days: 30
